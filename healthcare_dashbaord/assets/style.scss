@@ -1,0 +1,264 @@
+// Healthcare Dashboard — white modern theme
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.08);
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.06), transparent);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.container-fluid {
+  max-width: 1320px;
+  padding: 2rem 1.5rem 3rem;
+  margin: 0 auto;
+}
+
+// Header
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-header h1 {
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.dashboard-header .dashboard-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  margin: 0.5rem 0 0;
+}
+
+// Summary stats
+.stats-row {
+  justify-content: center;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  height: 100%;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.top-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Cards
+.card.dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-title {
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+}
+
+// Dropdowns (Dash / react-select)
+.dashboard-card .Select-control,
+.dashboard-card .dash-dropdown .Select-control {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-sm) !important;
+  min-height: 42px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dashboard-card .Select-control:hover,
+.dashboard-card .is-open .Select-control {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+.dashboard-card .Select-placeholder {
+  color: var(--text-muted) !important;
+}
+
+.dashboard-card .Select-value-label {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+.dashboard-card .Select-menu-outer {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-lg) !important;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.dashboard-card .VirtualizedSelectOption {
+  padding: 10px 14px !important;
+  color: var(--text-primary) !important;
+
+  &:hover {
+    background: var(--accent-soft) !important;
+  }
+}
+
+// Radio items
+.dashboard-card .form-check {
+  margin-right: 1.25rem;
+}
+
+.dashboard-card .form-check-input {
+  border-color: var(--border);
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.15em;
+
+  &:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+}
+
+.dashboard-card .form-check-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding-left: 0.35rem;
+}
+
+// Slider
+.dashboard-card .rc-slider {
+  margin: 1.5rem 0.5rem 2rem;
+}
+
+.dashboard-card .rc-slider-rail {
+  background: var(--border) !important;
+  height: 6px !important;
+  border-radius: 3px;
+}
+
+.dashboard-card .rc-slider-track {
+  background: var(--accent) !important;
+  height: 6px !important;
+  border-radius: 3px;
+}
+
+.dashboard-card .rc-slider-handle {
+  width: 20px !important;
+  height: 20px !important;
+  margin-top: -7px !important;
+  border: 2px solid var(--accent) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-md) !important;
+  opacity: 1 !important;
+
+  &:hover,
+  &:active,
+  &:focus {
+    border-color: var(--accent-hover) !important;
+    box-shadow: 0 0 0 4px var(--accent-soft) !important;
+  }
+}
+
+.dashboard-card .rc-slider-mark-text {
+  color: var(--text-muted) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+}
+
+// Graphs
+.dashboard-card .js-plotly-plot .plotly .main-svg {
+  border-radius: 8px;
+}
+
+.graph {
+  padding: 0;
+  background: transparent;
+  border-radius: 8px;
+}
+
+// Spacing
+.row {
+  margin-bottom: 0;
+}
+
+.dashboard-section {
+  margin-bottom: 0.25rem;
+}
+
+.col {
+  padding: 0 0.75rem;
+}
+
+.mb-3,
+.mb-4 {
+  margin-bottom: 1.25rem !important;
+}
